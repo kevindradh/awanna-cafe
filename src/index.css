@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* AWANNA Design System Colors - Premium Minimalist */
+    --color-primary: #1C1917;
+    --color-on-primary: #FFFFFF;
+    --color-secondary: #44403C;
+    --color-accent: #A16207;
+    --color-background: #FAFAF9;
+    --color-foreground: #0C0A09;
+    --color-muted: #E8ECF0;
+    --color-border: #D6D3D1;
+    --color-destructive: #DC2626;
+    --color-ring: #1C1917;
+
+    /* Typography - Luxury Minimalist */
+    --font-heading: 'Bodoni Moda', serif;
+    --font-body: 'Jost', sans-serif;
+  }
+
+  * {
+    @apply border-(--color-border);
+  }
+
+  body {
+    @apply g-(--color-background) text-(--color-foreground);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-fade-in-delay {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 0.2s forwards;
+}
+
+.animate-fade-in-delay-2 {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 0.4s forwards;
+}
