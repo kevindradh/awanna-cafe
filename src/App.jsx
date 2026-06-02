@@ -1,14 +1,11 @@
 import Hero from './components/Hero'
+import Menu from './components/Menu'
 
 function App() {
   return (
     <div className="min-h-screen">
       <Hero />
-
-      {/* Placeholder sections for future implementation */}
-      <section id="menu" className="min-h-screen flex items-center justify-center bg-(--color-muted)">
-        <h2 className="text-4xl font-bold text-(--color-primary)">Menu Section</h2>
-      </section>
+      <Menu />
 
       <section id="about" className="min-h-screen flex items-center justify-center bg-(--color-background)">
         <h2 className="text-4xl font-bold text-(--color-primary)">About Section</h2>
