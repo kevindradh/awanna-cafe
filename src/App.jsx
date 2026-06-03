@@ -3,6 +3,7 @@ import Menu from './components/Menu'
 import About from './components/About'
 import Location from './components/Location'
 import Gallery from './components/Gallery'
+import Testimonials from './components/Testimonials'
 
 function App() {
   return (
@@ -12,10 +13,7 @@ function App() {
       <About />
       <Location />
       <Gallery />
-
-      <section id="testimonials" className="min-h-screen flex items-center justify-center bg-(--color-muted)">
-        <h2 className="text-4xl font-bold text-(--color-primary)">Testimonials Section</h2>
-      </section>
+      <Testimonials />
     </div>
   )
 }
