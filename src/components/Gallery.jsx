@@ -46,7 +46,7 @@ export default function Gallery() {
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex justify-end gap-2 mb-10">
+        <div className="flex justify-end gap-2 mb-10 flex-wrap overflow-x-auto scrollbar-hide">
           {categories.map((cat) => {
             const isActive = activeCat === cat.id
             return (
