@@ -56,7 +56,7 @@ function FeaturedCard({ item }) {
 
   return (
     <div className="group bg-(--color-background) border border-(--color-border) transition-all duration-300 hover:border-(--color-accent) hover:shadow-lg">
-      <div className="relative overflow-hidden aspect-[4/3]">
+      <div className="relative overflow-hidden aspect-4/3">
         {!imgErr ? (
           <img
             src={item.img}
