@@ -30,7 +30,7 @@ export default function Gallery() {
     : photos.filter((p) => p.cat === activeCat)
 
   return (
-    <section id="gallery" className="py-24 bg-(--color-background)">
+    <section id="gallery" className="py-24 bg-(--color-section-alt)">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header — rata kanan (desktop) */}
         <div className="text-right mb-12">

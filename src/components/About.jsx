@@ -19,7 +19,7 @@ export default function About() {
   }, [])
 
   return (
-    <section id="about" className="relative py-24 bg-(--color-background)">
+    <section id="about" className="relative py-24 bg-(--color-section-alt)">
       {/* Circle Rings — top left */}
       <div className="pointer-events-none opacity-10 overflow-hidden absolute inset-0">
         <svg

@@ -17,6 +17,7 @@
     --color-destructive: #DC2626;
     --color-ring: #1C1917;
     --color-card: #FFFFFF;
+    --color-section-alt: #F5F1ED;
 
     /* Typography */
     --font-heading: 'Bodoni Moda', serif;
@@ -36,6 +37,7 @@
     --color-destructive: #EF4444;
     --color-ring: #F5F5F4;
     --color-card: #1C1917;
+    --color-section-alt: #1A1513;
   }
 
   * {
