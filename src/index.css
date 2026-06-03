@@ -32,10 +32,6 @@
     font-family: var(--font-heading);
   }
 
-  /* Smooth scrolling */
-  html {
-    scroll-behavior: smooth;
-  }
 }
 
 /* Custom Animations */

@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import Lenis from 'lenis'
 import Hero from './components/Hero'
 import Menu from './components/Menu'
 import About from './components/About'
@@ -7,7 +8,36 @@ import Gallery from './components/Gallery'
 import Testimonials from './components/Testimonials'
 import Footer from './components/Footer'
 
-function BackToTop() {
+// Lenis Smooth Scroll
+function useLenis() {
+  const lenisRef = useRef(null)
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 1,
+    })
+
+    lenisRef.current = lenis
+
+    function raf(time) {
+      lenis.raf(time)
+      requestAnimationFrame(raf)
+    }
+    requestAnimationFrame(raf)
+
+    return () => {
+      lenis.destroy()
+    }
+  }, [])
+
+  return lenisRef
+}
+
+function BackToTop({ lenis }) {
   const [visible, setVisible] = useState(false)
   const [onFooter, setOnFooter] = useState(false)
 
@@ -16,7 +46,6 @@ function BackToTop() {
       const scrollY = window.scrollY
       setVisible(scrollY > 400)
 
-      // Deteksi apakah footer terlihat di viewport
       const footer = document.getElementById('footer-section')
       if (footer) {
         const rect = footer.getBoundingClientRect()
@@ -28,7 +57,9 @@ function BackToTop() {
   }, [])
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (lenis?.current) {
+      lenis.current.scrollTo(0, { duration: 1.5 })
+    }
   }
 
   return (
@@ -51,16 +82,18 @@ function BackToTop() {
 }
 
 function App() {
+  const lenis = useLenis()
+
   return (
     <div className="min-h-screen">
-      <Hero />
+      <Hero lenis={lenis} />
       <Menu />
       <About />
       <Location />
       <Gallery />
       <Testimonials />
       <Footer />
-      <BackToTop />
+      <BackToTop lenis={lenis} />
     </div>
   )
 }
