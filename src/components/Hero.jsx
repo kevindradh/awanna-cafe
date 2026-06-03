@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 
-export default function Hero({ lenis, mode, onToggleDark }) {
+export default function Hero({ mode, onToggleDark }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrollY, setScrollY] = useState(0)
   const [activeSection, setActiveSection] = useState('home')
@@ -40,15 +40,10 @@ export default function Hero({ lenis, mode, onToggleDark }) {
 
   const scrollToSection = (e, id) => {
     e.preventDefault()
-    if (lenis?.current) {
-      lenis.current.scrollTo(`#${id}`, { duration: 1.2 })
+    const element = document.getElementById(id)
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' })
       setMobileMenuOpen(false)
-    } else {
-      const element = document.getElementById(id)
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' })
-        setMobileMenuOpen(false)
-      }
     }
   }
 

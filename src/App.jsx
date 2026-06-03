@@ -1,5 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
-import Lenis from 'lenis'
+import { useState, useEffect } from 'react'
 import useDarkMode from './hooks/useDarkMode'
 import Hero from './components/Hero'
 import Menu from './components/Menu'
@@ -9,36 +8,7 @@ import Gallery from './components/Gallery'
 import Testimonials from './components/Testimonials'
 import Footer from './components/Footer'
 
-// Lenis Smooth Scroll
-function useLenis() {
-  const lenisRef = useRef(null)
-
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1,
-    })
-
-    lenisRef.current = lenis
-
-    function raf(time) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
-    }
-    requestAnimationFrame(raf)
-
-    return () => {
-      lenis.destroy()
-    }
-  }, [])
-
-  return lenisRef
-}
-
-function BackToTop({ lenis }) {
+function BackToTop() {
   const [visible, setVisible] = useState(false)
   const [onFooter, setOnFooter] = useState(false)
 
@@ -58,9 +28,7 @@ function BackToTop({ lenis }) {
   }, [])
 
   const scrollToTop = () => {
-    if (lenis?.current) {
-      lenis.current.scrollTo(0, { duration: 1.5 })
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
@@ -83,19 +51,18 @@ function BackToTop({ lenis }) {
 }
 
 function App() {
-  const lenis = useLenis()
   const { isDark, mode, cycle: toggleDark } = useDarkMode()
 
   return (
     <div className="min-h-screen">
-      <Hero lenis={lenis} isDark={isDark} mode={mode} onToggleDark={toggleDark} />
+      <Hero isDark={isDark} mode={mode} onToggleDark={toggleDark} />
       <Menu />
       <About />
       <Location />
       <Gallery />
       <Testimonials />
       <Footer />
-      <BackToTop lenis={lenis} />
+      <BackToTop />
     </div>
   )
 }
