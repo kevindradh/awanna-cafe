@@ -1,7 +1,23 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 export default function Hero() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [scrollY, setScrollY] = useState(0)
+  const ticking = useRef(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!ticking.current) {
+        window.requestAnimationFrame(() => {
+          setScrollY(window.scrollY)
+          ticking.current = false
+        })
+        ticking.current = true
+      }
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   const navLinks = [
     { name: 'Home', href: '#home' },
@@ -56,15 +72,7 @@ export default function Hero() {
               className="md:hidden p-2 rounded-md text-(--color-foreground) hover:bg-(--color-muted) transition-colors duration-200"
               aria-label="Toggle menu"
             >
-              <svg
-                className="h-6 w-6"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
+              <svg className="h-6 w-6" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" stroke="currentColor">
                 {mobileMenuOpen ? (
                   <path d="M6 18L18 6M6 6l12 12" />
                 ) : (
@@ -94,9 +102,57 @@ export default function Hero() {
         )}
       </nav>
 
-      {/* Hero Content - Split Screen Layout */}
-      <div className="min-h-screen pt-16 bg-(--color-background)">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Hero Content */}
+      <div className="min-h-screen pt-16 bg-(--color-background) overflow-hidden relative">
+        {/* Abstract Decorative Shapes with Parallax */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-15">
+          {/* Large Circle - Top Right— slow */}
+          <svg
+            className="absolute -top-32 -right-32 w-[500px] h-[500px] text-(--color-accent) transition-transform duration-100 ease-out will-change-transform"
+            style={{ transform: `translateY(${Math.min(scrollY * -0.1, -30)}px)` }}
+            viewBox="0 0 200 200" fill="none"
+          >
+            <circle cx="100" cy="100" r="95" stroke="currentColor" strokeWidth="2" />
+            <circle cx="100" cy="100" r="85" stroke="currentColor" strokeWidth="1.5" />
+            <circle cx="100" cy="100" r="75" stroke="currentColor" strokeWidth="1" />
+          </svg>
+          {/* Dot Grid - Bottom Left — gerak ke atas */}
+          <svg
+            className="absolute bottom-20 left-10 w-40 h-40 text-(--color-primary) transition-transform duration-100 ease-out will-change-transform"
+            style={{ transform: `translateY(${Math.min(scrollY * 0.12, 40)}px)` }}
+            viewBox="0 0 100 100" fill="currentColor"
+          >
+            {Array.from({ length: 25 }).map((_, i) => (
+              <circle key={i} cx={10 + (i % 5) * 20} cy={10 + Math.floor(i / 5) * 20} r="2" />
+            ))}
+          </svg>
+          {/* Curved Line — medium */}
+          <svg
+            className="absolute top-1/2 left-1/3 w-[300px] h-[200px] text-(--color-accent) transition-transform duration-100 ease-out will-change-transform"
+            style={{ transform: `rotate(-15deg) translateY(${Math.min(scrollY * 0.08, 25)}px)` }}
+            viewBox="0 0 200 100" fill="none"
+          >
+            <path d="M0 50 C 50 10, 100 90, 200 50" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+          {/* Small Circle - Middle Right — fast */}
+          <svg
+            className="absolute top-1/3 right-[40%] w-[60px] h-[60px] text-(--color-primary) transition-transform duration-100 ease-out will-change-transform"
+            style={{ transform: `translateY(${Math.min(scrollY * -0.15, -50)}px)` }}
+            viewBox="0 0 60 60" fill="none"
+          >
+            <circle cx="30" cy="30" r="28" stroke="currentColor" strokeWidth="1" strokeDasharray="4 4" />
+          </svg>
+          {/* Tiny Dot - Top Left — paling cepat */}
+          <svg
+            className="absolute top-20 left-[15%] w-3 h-3 text-(--color-accent) transition-transform duration-100 ease-out will-change-transform"
+            style={{ transform: `translateY(${Math.min(scrollY * -0.2, -60)}px)` }}
+            viewBox="0 0 8 8" fill="currentColor"
+          >
+            <circle cx="4" cy="4" r="4" />
+          </svg>
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 min-h-[calc(100vh-4rem)] items-center py-12 lg:py-0">
 
             {/* Left Side - Text Content */}
@@ -124,9 +180,10 @@ export default function Hero() {
                 <a
                   href="#menu"
                   onClick={(e) => scrollToSection(e, '#menu')}
-                  className="px-8 py-4 bg-(--color-primary) text-(--color-on-primary) rounded-none font-medium text-base hover:bg-(--color-accent) transition-all duration-300 text-center cursor-pointer"
+                  className="px-8 py-4 bg-(--color-primary) text-(--color-on-primary) rounded-none font-medium text-base hover:bg-(--color-accent) transition-all duration-300 text-center cursor-pointer relative overflow-hidden group/btn"
                 >
-                  Lihat Menu Kami
+                  <span className="relative z-10">Lihat Menu Kami</span>
+                  <span className="absolute inset-0 bg-(--color-accent) translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300"></span>
                 </a>
                 <a
                   href="#location"
@@ -139,16 +196,16 @@ export default function Hero() {
 
               {/* Info Stats */}
               <div className="flex flex-wrap gap-8 pt-4">
-                <div>
-                  <div className="text-3xl font-bold text-(--color-primary)">12+</div>
+                <div className="group/stat">
+                  <div className="text-3xl font-bold text-(--color-primary) transition-all duration-300 group-hover/stat:text-(--color-accent)">12+</div>
                   <div className="text-sm text-(--color-secondary) mt-1">Tahun Berpengalaman</div>
                 </div>
-                <div>
-                  <div className="text-3xl font-bold text-(--color-primary)">50+</div>
+                <div className="group/stat">
+                  <div className="text-3xl font-bold text-(--color-primary) transition-all duration-300 group-hover/stat:text-(--color-accent)">50+</div>
                   <div className="text-sm text-(--color-secondary) mt-1">Menu Pilihan</div>
                 </div>
-                <div>
-                  <div className="text-3xl font-bold text-(--color-primary)">1000+</div>
+                <div className="group/stat">
+                  <div className="text-3xl font-bold text-(--color-primary) transition-all duration-300 group-hover/stat:text-(--color-accent)">1000+</div>
                   <div className="text-sm text-(--color-secondary) mt-1">Pelanggan Puas</div>
                 </div>
               </div>
@@ -157,7 +214,7 @@ export default function Hero() {
             {/* Right Side - Images Grid */}
             <div className="relative animate-fade-in-delay">
               <div className="grid grid-cols-2 gap-4 lg:gap-6">
-                {/* Large Main Image - Top Left */}
+                {/* Large Main Image */}
                 <div className="col-span-2 row-span-2 relative overflow-hidden bg-(--color-muted) aspect-4/3 group">
                   <img
                     src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80"
@@ -187,27 +244,9 @@ export default function Hero() {
                   <div className="absolute inset-0 bg-linear-to-t from-(--color-primary)/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </div>
               </div>
-
-              {/* Decorative Element */}
-              <div className="absolute -bottom-8 -right-8 w-32 h-32 border-2 border-(--color-accent) -z-10 hidden lg:block"></div>
             </div>
 
           </div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce hidden lg:block">
-          <svg
-            className="w-6 h-6 text-(--color-primary)"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
         </div>
       </div>
     </section>
