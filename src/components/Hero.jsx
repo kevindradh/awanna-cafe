@@ -226,7 +226,7 @@ export default function Hero({ mode, onToggleDark }) {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 min-h-[calc(100vh-4rem)] items-center py-12 lg:py-0">
 
             {/* Left Side - Text Content */}
-            <div className="flex flex-col justify-center space-y-8 animate-fade-in">
+            <div className="flex flex-col justify-center space-y-8">
               {/* Small Label */}
               <div className="inline-flex items-center space-x-2">
                 <div className="h-px w-12 bg-(--color-accent)"></div>
@@ -309,7 +309,7 @@ export default function Hero({ mode, onToggleDark }) {
             </div>
 
             {/* Right Side - Images Grid */}
-            <div className="relative animate-fade-in-delay">
+            <div className="relative">
               <div className="grid grid-cols-2 gap-4 lg:gap-6">
                 {/* Large Main Image */}
                 <div className="col-span-2 row-span-2 relative overflow-hidden bg-(--color-muted) aspect-4/3 group">
