@@ -4,6 +4,7 @@ import About from './components/About'
 import Location from './components/Location'
 import Gallery from './components/Gallery'
 import Testimonials from './components/Testimonials'
+import Footer from './components/Footer'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
       <Location />
       <Gallery />
       <Testimonials />
+      <Footer />
     </div>
   )
 }
