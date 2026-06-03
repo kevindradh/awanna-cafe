@@ -71,7 +71,7 @@ function Stars({ rating }) {
 
 function TestimonialCard({ t }) {
   return (
-    <div className="shrink-0 w-85 bg-white border border-(--color-border) p-6 mx-4 shadow-sm hover:shadow-md transition-shadow duration-300">
+    <div className="shrink-0 w-85 bg-(--color-card) border border-(--color-border) p-6 mx-4 shadow-sm hover:shadow-md transition-shadow duration-300">
       <div className="flex gap-4">
         <img
           src={t.avatar}
@@ -128,7 +128,7 @@ export default function Testimonials() {
             {testimonials.slice(0, 5).map((t, i) => (
               <img key={i} src={t.avatar} alt="" className="w-10 h-10 rounded-full border-2 border-white object-cover" />
             ))}
-            <div className="w-10 h-10 rounded-full border-2 border-white bg-(--color-primary) flex items-center justify-center text-white text-xs font-bold">+{testimonials.length - 5}</div>
+            <div className="w-10 h-10 rounded-full border-2 border-white bg-(--color-primary) flex items-center justify-center text-(--color-on-primary) text-xs font-bold">+{testimonials.length - 5}</div>
           </div>
         </div>
       </div>

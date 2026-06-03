@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 
-export default function Hero({ lenis }) {
+export default function Hero({ lenis, mode, onToggleDark }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrollY, setScrollY] = useState(0)
   const [activeSection, setActiveSection] = useState('home')
@@ -55,7 +55,7 @@ export default function Hero({ lenis }) {
   return (
     <section id="home" className="relative">
       {/* Navigation Bar — Glassmorphism */}
-      <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-32px)] max-w-7xl bg-white/80 backdrop-blur-xl border border-white/30 shadow-lg shadow-black/5 rounded-none md:rounded-sm">
+      <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-32px)] max-w-7xl bg-(--color-background)/80 backdrop-blur-xl border border-(--color-border)/30 shadow-lg shadow-black/5 rounded-none md:rounded-sm">
         <div className="px-4 sm:px-6">
           <div className="flex justify-between items-center h-14">
             {/* Brand Logo */}
@@ -69,6 +69,28 @@ export default function Hero({ lenis }) {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-1">
+              {/* Dark Mode Toggle */}
+              <button
+                onClick={onToggleDark}
+                className="p-2 text-(--color-secondary) hover:text-(--color-accent) transition-colors duration-200 mr-2 cursor-pointer relative"
+                aria-label={`Mode: ${mode === 'system' ? 'Sesuai perangkat' : mode === 'dark' ? 'Gelap' : 'Terang'}. Klik untuk ganti`}
+                title={`${mode === 'system' ? '☀️ Sesuai Perangkat' : mode === 'dark' ? '🌙 Gelap' : '☀️ Terang'}`}
+              >
+                {mode === 'system' ? (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+                  </svg>
+                ) : mode === 'dark' ? (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+                  </svg>
+                ) : (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+                  </svg>
+                )}
+              </button>
+
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id
                 return (
@@ -110,8 +132,29 @@ export default function Hero({ lenis }) {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-white/20 bg-white/95 backdrop-blur-xl">
+          <div className="md:hidden border-t border-(--color-border)/20 bg-(--color-background)/95 backdrop-blur-xl">
             <div className="px-4 py-3 space-y-1">
+              {/* Dark Mode Toggle — Mobile */}
+              <button
+                onClick={onToggleDark}
+                className="flex items-center gap-3 w-full px-3 py-2.5 text-sm font-medium text-(--color-secondary) hover:text-(--color-foreground) hover:bg-black/5 transition-colors duration-200 cursor-pointer"
+              >
+                {mode === 'system' ? (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" />
+                  </svg>
+                ) : mode === 'dark' ? (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+                  </svg>
+                ) : (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+                  </svg>
+                )}
+                <span>{mode === 'system' ? 'Sesuai Perangkat' : mode === 'dark' ? 'Mode Gelap' : 'Mode Terang'}</span>
+              </button>
+
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id
                 return (

@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
+/* Class-based dark mode untuk Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
-    /* AWANNA Design System Colors - Premium Minimalist */
+    /* AWANNA Design System Colors - Light Mode */
     --color-primary: #1C1917;
     --color-on-primary: #FFFFFF;
     --color-secondary: #44403C;
@@ -13,10 +16,26 @@
     --color-border: #D6D3D1;
     --color-destructive: #DC2626;
     --color-ring: #1C1917;
+    --color-card: #FFFFFF;
 
-    /* Typography - Luxury Minimalist */
+    /* Typography */
     --font-heading: 'Bodoni Moda', serif;
     --font-body: 'Jost', sans-serif;
+  }
+
+  .dark {
+    /* AWANNA Design System Colors - Dark Mode */
+    --color-primary: #F5F5F4;
+    --color-on-primary: #1C1917;
+    --color-secondary: #A8A29E;
+    --color-accent: #D97706;
+    --color-background: #0C0A09;
+    --color-foreground: #FAFAF9;
+    --color-muted: #292524;
+    --color-border: #44403C;
+    --color-destructive: #EF4444;
+    --color-ring: #F5F5F4;
+    --color-card: #1C1917;
   }
 
   * {
@@ -24,14 +43,13 @@
   }
 
   body {
-    @apply bg-(--color-background) text-(--color-foreground);
+    @apply bg-(--color-background) text-(--color-foreground) transition-colors duration-300;
     font-family: var(--font-body);
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
   }
-
 }
 
 /* Custom Animations */
@@ -78,4 +96,3 @@
 .animate-scroll-left {
   animation: scroll-left 40s linear infinite;
 }
-

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import Lenis from 'lenis'
+import useDarkMode from './hooks/useDarkMode'
 import Hero from './components/Hero'
 import Menu from './components/Menu'
 import About from './components/About'
@@ -69,7 +70,7 @@ function BackToTop({ lenis }) {
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
       } ${
         onFooter
-          ? 'bg-white text-(--color-primary) hover:bg-(--color-muted)'
+          ? 'bg-(--color-card) text-(--color-foreground) hover:bg-(--color-muted)'
           : 'bg-(--color-primary) text-(--color-on-primary) hover:bg-(--color-accent)'
       }`}
       aria-label="Kembali ke atas"
@@ -83,10 +84,11 @@ function BackToTop({ lenis }) {
 
 function App() {
   const lenis = useLenis()
+  const { isDark, mode, cycle: toggleDark } = useDarkMode()
 
   return (
     <div className="min-h-screen">
-      <Hero lenis={lenis} />
+      <Hero lenis={lenis} isDark={isDark} mode={mode} onToggleDark={toggleDark} />
       <Menu />
       <About />
       <Location />

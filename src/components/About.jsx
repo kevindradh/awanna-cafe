@@ -19,7 +19,7 @@ export default function About() {
   }, [])
 
   return (
-    <section id="about" className="relative py-24 bg-[#F8F4F0]">
+    <section id="about" className="relative py-24 bg-(--color-background)">
       {/* Circle Rings — top left */}
       <div className="pointer-events-none opacity-10 overflow-hidden absolute inset-0">
         <svg
@@ -61,7 +61,7 @@ export default function About() {
           </div>
 
           {/* Brand story — spans 5 columns */}
-          <div className="lg:col-span-5 bg-white p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+          <div className="lg:col-span-5 bg-(--color-card) p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
             <span className="text-xs font-bold tracking-widest text-(--color-accent) uppercase mb-3">Sejak 2020</span>
             <h3 className="text-2xl sm:text-3xl font-bold text-(--color-primary) mb-4 leading-tight">
               Mimpi Sederhana Menjadi Ruang Ketiga
@@ -100,7 +100,7 @@ export default function About() {
           </div>
 
           {/* Stats card — spans 3 columns */}
-          <div className="lg:col-span-3 bg-white p-6 sm:p-8 flex flex-col justify-center gap-5">
+          <div className="lg:col-span-3 bg-(--color-card) p-6 sm:p-8 flex flex-col justify-center gap-5">
             {[
               { num: '50+', label: 'Menu Pilihan' },
               { num: '1K+', label: 'Pelanggan Puas' },
@@ -117,14 +117,14 @@ export default function About() {
 
         {/* Visi Misi + Values — full width row */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-          <div className="bg-white p-6 sm:p-8 border-l-2 border-(--color-accent)">
+          <div className="bg-(--color-card) p-6 sm:p-8 border-l-2 border-(--color-accent)">
             <h4 className="font-bold text-(--color-foreground) mb-3">Visi Kami</h4>
             <p className="text-sm text-(--color-secondary) leading-relaxed">
               Menjadi kafe pilihan utama yang menginspirasi dan menghubungkan komunitas melalui
               pengalaman kuliner yang tak terlupakan.
             </p>
           </div>
-          <div className="bg-white p-6 sm:p-8 border-l-2 border-(--color-accent)">
+          <div className="bg-(--color-card) p-6 sm:p-8 border-l-2 border-(--color-accent)">
             <h4 className="font-bold text-(--color-foreground) mb-3">Misi Kami</h4>
             <p className="text-sm text-(--color-secondary) leading-relaxed">
               Menyajikan produk berkualitas tinggi dengan harga terjangkau, mendukung petani dan
@@ -143,7 +143,7 @@ export default function About() {
             { icon: 'M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3', label: 'Live Music' },
             { icon: 'M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01M4.929 19.07a9 9 0 0114.142 0M4.929 12.93a5 5 0 017.778 0M12 8h.01', label: 'Wi-Fi Gratis' },
           ].map(({ icon, label }) => (
-            <span key={label} className="inline-flex items-center gap-2 px-4 py-2 bg-white text-sm text-(--color-foreground) border border-(--color-border)">
+            <span key={label} className="inline-flex items-center gap-2 px-4 py-2 bg-(--color-card) text-sm text-(--color-foreground) border border-(--color-border)">
               <svg className="w-4 h-4 text-(--color-accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d={icon} />
               </svg>
