@@ -29,6 +29,12 @@ export default function useDarkMode() {
       root.classList.remove('dark')
     }
     localStorage.setItem('awanna-color-mode', mode)
+
+    // Update meta theme-color for mobile status bar
+    const metaThemeColor = document.getElementById('theme-color-meta')
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute('content', isDark ? '#0C0A09' : '#FAFAF9')
+    }
   }, [mode, systemDark])
 
   const cycle = useCallback(() => {
