@@ -24,7 +24,7 @@
   }
 
   body {
-    @apply g-(--color-background) text-(--color-foreground);
+    @apply bg-(--color-background) text-(--color-foreground);
     font-family: var(--font-body);
   }
 
