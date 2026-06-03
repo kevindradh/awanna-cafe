@@ -108,7 +108,7 @@ export default function Hero() {
         <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-15">
           {/* Large Circle - Top Right— slow */}
           <svg
-            className="absolute -top-32 -right-32 w-[500px] h-[500px] text-(--color-accent) transition-transform duration-100 ease-out will-change-transform"
+            className="absolute -top-32 -right-32 w-125 h-125 text-(--color-accent) transition-transform duration-100 ease-out will-change-transform"
             style={{ transform: `translateY(${Math.min(scrollY * -0.1, -30)}px)` }}
             viewBox="0 0 200 200" fill="none"
           >
@@ -128,7 +128,7 @@ export default function Hero() {
           </svg>
           {/* Curved Line — medium */}
           <svg
-            className="absolute top-1/2 left-1/3 w-[300px] h-[200px] text-(--color-accent) transition-transform duration-100 ease-out will-change-transform"
+            className="absolute top-1/2 left-1/3 w-75 h-50 text-(--color-accent) transition-transform duration-100 ease-out will-change-transform"
             style={{ transform: `rotate(-15deg) translateY(${Math.min(scrollY * 0.08, 25)}px)` }}
             viewBox="0 0 200 100" fill="none"
           >
@@ -136,7 +136,7 @@ export default function Hero() {
           </svg>
           {/* Small Circle - Middle Right — fast */}
           <svg
-            className="absolute top-1/3 right-[40%] w-[60px] h-[60px] text-(--color-primary) transition-transform duration-100 ease-out will-change-transform"
+            className="absolute top-1/3 right-[40%] w-15 h-15 text-(--color-primary) transition-transform duration-100 ease-out will-change-transform"
             style={{ transform: `translateY(${Math.min(scrollY * -0.15, -50)}px)` }}
             viewBox="0 0 60 60" fill="none"
           >
