@@ -1,3 +1,17 @@
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
+import L from 'leaflet'
+import 'leaflet/dist/leaflet.css'
+
+// Fix Leaflet default icon issue
+delete L.Icon.Default.prototype._getIconUrl
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+})
+
+const position = [-6.9147, 107.6098]
+
 export default function Location() {
   return (
     <section id="location" className="py-24 bg-(--color-background)">
@@ -20,16 +34,24 @@ export default function Location() {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8">
 
           {/* Map — 3 kolom */}
-          <div className="lg:col-span-3 relative overflow-hidden aspect-4/3 lg:aspect-auto lg:min-h-90 bg-(--color-muted)">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15864.8!2d107.6098!3d-6.9147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwNTUnMDAuMCJTIDEwN8KwMzYnMzUuMCJF!5e0!3m2!1sid!2sid!4v1"
-              className="absolute inset-0 w-full h-full"
-              style={{ border: 0 }}
-              allowFullScreen=""
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Lokasi AWANNA"
-            />
+          <div className="lg:col-span-3 relative overflow-hidden bg-(--color-muted) z-0 min-h-75 lg:min-h-90">
+            <MapContainer
+              center={position}
+              zoom={15}
+              scrollWheelZoom={false}
+              className="w-full h-full absolute inset-0"
+            >
+              <TileLayer
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              />
+              <Marker position={position}>
+                <Popup>
+                  AWANNA Cafe & Restaurant<br />
+                  Jl. Merdeka No. 42, Bandung
+                </Popup>
+              </Marker>
+            </MapContainer>
           </div>
 
           {/* Info Cards — 2 kolom */}
