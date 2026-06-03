@@ -51,14 +51,13 @@ const categories = [
   },
 ]
 
-function MenuItem({ item }) {
+function FeaturedCard({ item }) {
   const [imgErr, setImgErr] = useState(false)
-  const hasImg = item.featured && item.img && !imgErr
 
   return (
     <div className="group bg-(--color-background) border border-(--color-border) transition-all duration-300 hover:border-(--color-accent) hover:shadow-lg">
-      {hasImg ? (
-        <div className="relative overflow-hidden aspect-4/3">
+      <div className="relative overflow-hidden aspect-[4/3]">
+        {!imgErr ? (
           <img
             src={item.img}
             alt={item.name}
@@ -66,18 +65,18 @@ function MenuItem({ item }) {
             onError={() => setImgErr(true)}
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-linear-to-t from-(--color-primary)/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          <span className="absolute top-3 left-3 px-2 py-1 text-xs font-medium tracking-wider uppercase bg-(--color-accent) text-white">
-            Signature
-          </span>
-        </div>
-      ) : (
-        <div className="aspect-4/3 bg-(--color-muted) flex items-center justify-center">
-          <svg className="w-10 h-10 text-(--color-border)" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-        </div>
-      )}
+        ) : (
+          <div className="w-full h-full bg-(--color-muted) flex items-center justify-center">
+            <svg className="w-10 h-10 text-(--color-border)" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+        )}
+        <div className="absolute inset-0 bg-linear-to-t from-(--color-primary)/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <span className="absolute top-3 left-3 px-2 py-1 text-xs font-medium tracking-wider uppercase bg-(--color-accent) text-white">
+          Signature
+        </span>
+      </div>
       <div className="p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0">
@@ -87,6 +86,18 @@ function MenuItem({ item }) {
           <span className="text-lg font-bold text-(--color-accent) whitespace-nowrap leading-none mt-0.5">{item.price}</span>
         </div>
       </div>
+    </div>
+  )
+}
+
+function ListItem({ item }) {
+  return (
+    <div className="flex items-center justify-between py-3 px-4 border-b border-(--color-border) last:border-b-0 hover:bg-(--color-muted)/40 transition-colors duration-200">
+      <div className="flex-1 min-w-0 pr-4">
+        <h4 className="font-medium text-(--color-foreground)">{item.name}</h4>
+        <p className="text-sm text-(--color-secondary) mt-0.5 line-clamp-1">{item.desc}</p>
+      </div>
+      <span className="text-base font-semibold text-(--color-accent) whitespace-nowrap">{item.price}</span>
     </div>
   )
 }
@@ -133,12 +144,29 @@ export default function Menu() {
           </div>
         </div>
 
-        {/* Items Grid */}
+        {/* Featured Items Grid + Regular Items List */}
         {active && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {active.items.map((item, i) => (
-              <MenuItem key={i} item={item} />
-            ))}
+          <div className="space-y-10">
+            {/* Featured — card grid */}
+            {active.items.filter((i) => i.featured).length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {active.items.filter((i) => i.featured).map((item, i) => (
+                  <FeaturedCard key={i} item={item} />
+                ))}
+              </div>
+            )}
+
+            {/* Regular — compact list */}
+            {active.items.filter((i) => !i.featured).length > 0 && (
+              <div className="bg-(--color-background) border border-(--color-border)">
+                <div className="px-4 py-3 border-b border-(--color-border) bg-(--color-muted)/30">
+                  <span className="text-xs font-medium tracking-wider uppercase text-(--color-secondary)">Menu Lainnya</span>
+                </div>
+                {active.items.filter((i) => !i.featured).map((item, i) => (
+                  <ListItem key={i} item={item} />
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>
