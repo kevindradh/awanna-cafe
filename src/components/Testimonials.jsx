@@ -126,7 +126,7 @@ export default function Testimonials() {
           </div>
           <div className="flex -space-x-2">
             {testimonials.slice(0, 5).map((t, i) => (
-              <img key={i} src={t.avatar} alt="" className="w-10 h-10 rounded-full border-2 border-white object-cover" />
+              <img key={i} src={t.avatar} alt={`User ${t.name}`} className="w-10 h-10 rounded-full border-2 border-white object-cover" />
             ))}
             <div className="w-10 h-10 rounded-full border-2 border-white bg-(--color-primary) flex items-center justify-center text-(--color-on-primary) text-xs font-bold">+{testimonials.length - 5}</div>
           </div>

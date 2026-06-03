@@ -237,7 +237,7 @@ export default function Hero({ mode, onToggleDark }) {
 
               {/* Brand Name */}
               <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-(--color-primary) leading-tight">
-                AWANNA
+                AWANNA <span className="sr-only">Cafe & Restaurant Jakarta</span>
               </h1>
 
               {/* Tagline */}
