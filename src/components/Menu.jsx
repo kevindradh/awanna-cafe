@@ -110,8 +110,8 @@ export default function Menu() {
   return (
     <section id="menu" className="py-24 bg-(--color-background)">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header + Category Tabs — side by side on desktop */}
-        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-12 gap-6 lg:gap-12">
+        {/* Header + Tabs — side by side di desktop */}
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-8 gap-6 lg:gap-12">
           <div className="text-left max-w-xl">
             <div className="inline-flex items-center gap-2 mb-4">
               <div className="h-px w-8 bg-(--color-accent)" />
@@ -123,8 +123,8 @@ export default function Menu() {
             </p>
           </div>
 
-          {/* Category Tabs */}
-          <div className="flex gap-2 flex-wrap shrink-0 justify-start lg:self-end">
+          {/* Desktop tabs — muncul lg ke atas */}
+          <div className="hidden lg:flex gap-2 flex-wrap shrink-0 self-end">
             {categories.map((cat) => {
               const isActive = activeCategory === cat.id
               return (
@@ -135,6 +135,28 @@ export default function Menu() {
                     isActive
                       ? 'bg-(--color-primary) text-white'
                       : 'bg-(--color-background) text-(--color-secondary) border border-(--color-border) hover:border-(--color-accent)'
+                  }`}
+                >
+                  {cat.name}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Mobile/Tablet Tabs — Sticky, hanya muncul di bawah lg */}
+        <div className="sticky lg:hidden top-19 z-30 mx-auto w-[calc(100%+0)] sm:w-auto max-w-7xl bg-white/80 backdrop-blur-xl border border-white/30 shadow-lg shadow-black/5 py-2.5 px-4 mb-8 overflow-x-auto scrollbar-hide rounded-none sm:rounded-sm">
+          <div className="flex gap-2 min-w-max">
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat.id
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`px-6 py-2.5 text-sm font-medium transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                    isActive
+                      ? 'bg-(--color-primary) text-white'
+                      : 'bg-white text-(--color-foreground) border border-(--color-border) hover:border-(--color-accent) hover:text-(--color-accent)'
                   }`}
                 >
                   {cat.name}
