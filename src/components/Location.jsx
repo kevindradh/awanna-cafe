@@ -39,6 +39,11 @@ export default function Location() {
               center={position}
               zoom={15}
               scrollWheelZoom={false}
+              dragging={false}
+              zoomControl={false}
+              doubleClickZoom={false}
+              touchZoom={false}
+              trackResize={true}
               className="w-full h-full absolute inset-0"
             >
               <TileLayer
