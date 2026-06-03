@@ -1,15 +1,13 @@
 import Hero from './components/Hero'
 import Menu from './components/Menu'
+import About from './components/About'
 
 function App() {
   return (
     <div className="min-h-screen">
       <Hero />
       <Menu />
-
-      <section id="about" className="min-h-screen flex items-center justify-center bg-(--color-background)">
-        <h2 className="text-4xl font-bold text-(--color-primary)">About Section</h2>
-      </section>
+      <About />
 
       <section id="location" className="min-h-screen flex items-center justify-center bg-(--color-muted)">
         <h2 className="text-4xl font-bold text-(--color-primary)">Location/Contact Section</h2>
