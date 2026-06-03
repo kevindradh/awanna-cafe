@@ -99,37 +99,38 @@ export default function Menu() {
   return (
     <section id="menu" className="py-24 bg-(--color-background)">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 mb-4">
-            <div className="h-px w-8 bg-(--color-accent)" />
-            <span className="text-sm font-medium tracking-widest text-(--color-accent) uppercase">Menu Kami</span>
-            <div className="h-px w-8 bg-(--color-accent)" />
+        {/* Header + Category Tabs — side by side on desktop */}
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between mb-12 gap-6 lg:gap-12">
+          <div className="text-left max-w-xl">
+            <div className="inline-flex items-center gap-2 mb-4">
+              <div className="h-px w-8 bg-(--color-accent)" />
+              <span className="text-sm font-medium tracking-widest text-(--color-accent) uppercase">Menu Kami</span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl font-bold text-(--color-primary) mb-4">Nikmati Pilihan Terbaik Kami</h2>
+            <p className="text-lg text-(--color-secondary)">
+              Setiap hidangan dan minuman dibuat dengan bahan-bahan pilihan terbaik
+            </p>
           </div>
-          <h2 className="text-4xl sm:text-5xl font-bold text-(--color-primary) mb-4">Nikmati Pilihan Terbaik Kami</h2>
-          <p className="text-lg text-(--color-secondary) max-w-2xl mx-auto">
-            Setiap hidangan dan minuman dibuat dengan bahan-bahan pilihan terbaik
-          </p>
-        </div>
 
-        {/* Category Tabs */}
-        <div className="flex justify-center gap-2 mb-12 flex-wrap">
-          {categories.map((cat) => {
-            const isActive = activeCategory === cat.id
-            return (
-              <button
-                key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
-                className={`px-5 py-2.5 text-sm font-medium transition-all duration-200 cursor-pointer ${
-                  isActive
-                    ? 'bg-(--color-primary) text-white'
-                    : 'bg-(--color-background) text-(--color-secondary) border border-(--color-border) hover:border-(--color-accent)'
-                }`}
-              >
-                {cat.name}
-              </button>
-            )
-          })}
+          {/* Category Tabs */}
+          <div className="flex gap-2 flex-wrap shrink-0 justify-start lg:self-end">
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat.id
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`px-5 py-2.5 text-sm font-medium transition-all duration-200 cursor-pointer ${
+                    isActive
+                      ? 'bg-(--color-primary) text-white'
+                      : 'bg-(--color-background) text-(--color-secondary) border border-(--color-border) hover:border-(--color-accent)'
+                  }`}
+                >
+                  {cat.name}
+                </button>
+              )
+            })}
+          </div>
         </div>
 
         {/* Items Grid */}
