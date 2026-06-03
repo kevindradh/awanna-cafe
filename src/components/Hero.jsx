@@ -3,13 +3,32 @@ import { useState, useEffect, useRef } from 'react'
 export default function Hero() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrollY, setScrollY] = useState(0)
+  const [activeSection, setActiveSection] = useState('home')
   const ticking = useRef(false)
+
+  const navLinks = [
+    { name: 'Home', id: 'home' },
+    { name: 'Menu', id: 'menu' },
+    { name: 'About', id: 'about' },
+    { name: 'Location', id: 'location' },
+    { name: 'Gallery', id: 'gallery' },
+    { name: 'Testimonials', id: 'testimonials' },
+  ]
 
   useEffect(() => {
     const handleScroll = () => {
       if (!ticking.current) {
         window.requestAnimationFrame(() => {
           setScrollY(window.scrollY)
+          // Active section detection
+          const sections = navLinks.map((l) => document.getElementById(l.id))
+          const scrollPos = window.scrollY + 120 // offset for navbar
+          for (let i = sections.length - 1; i >= 0; i--) {
+            if (sections[i] && sections[i].offsetTop <= scrollPos) {
+              setActiveSection(navLinks[i].id)
+              break
+            }
+          }
           ticking.current = false
         })
         ticking.current = true
@@ -17,20 +36,11 @@ export default function Hero() {
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  })
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Menu', href: '#menu' },
-    { name: 'About', href: '#about' },
-    { name: 'Location/Contact', href: '#location' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Testimonials', href: '#testimonials' },
-  ]
-
-  const scrollToSection = (e, href) => {
+  const scrollToSection = (e, id) => {
     e.preventDefault()
-    const element = document.querySelector(href)
+    const element = document.getElementById(id)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' })
       setMobileMenuOpen(false)
@@ -39,40 +49,50 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative">
-      {/* Navigation Bar */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-(--color-background)/95 backdrop-blur-sm border-b border-(--color-border)">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
+      {/* Navigation Bar — Glassmorphism */}
+      <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-32px)] max-w-7xl bg-white/80 backdrop-blur-xl border border-white/30 shadow-lg shadow-black/5 rounded-none md:rounded-sm">
+        <div className="px-4 sm:px-6">
+          <div className="flex justify-between items-center h-14">
             {/* Brand Logo */}
             <a
               href="#home"
-              onClick={(e) => scrollToSection(e, '#home')}
-              className="text-2xl font-bold text-(--color-primary) hover:text-(--color-accent) transition-colors duration-300"
+              onClick={(e) => scrollToSection(e, 'home')}
+              className="text-xl font-bold text-(--color-primary) hover:text-(--color-accent) transition-colors duration-300"
             >
               AWANNA
             </a>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex space-x-8">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => scrollToSection(e, link.href)}
-                  className="text-(--color-foreground) hover:text-(--color-accent) transition-colors duration-200 font-medium cursor-pointer"
-                >
-                  {link.name}
-                </a>
-              ))}
+            <div className="hidden md:flex items-center gap-1">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.id
+                return (
+                  <a
+                    key={link.name}
+                    href={`#${link.id}`}
+                    onClick={(e) => scrollToSection(e, link.id)}
+                    className={`relative px-4 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                      isActive
+                        ? 'text-(--color-accent)'
+                        : 'text-(--color-secondary) hover:text-(--color-foreground)'
+                    }`}
+                  >
+                    {link.name}
+                    {isActive && (
+                      <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-(--color-accent)" />
+                    )}
+                  </a>
+                )
+              })}
             </div>
 
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-md text-(--color-foreground) hover:bg-(--color-muted) transition-colors duration-200"
+              className="md:hidden p-2 text-(--color-foreground) hover:bg-black/5 transition-colors duration-200"
               aria-label="Toggle menu"
             >
-              <svg className="h-6 w-6" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="h-5 w-5" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" stroke="currentColor">
                 {mobileMenuOpen ? (
                   <path d="M6 18L18 6M6 6l12 12" />
                 ) : (
@@ -85,25 +105,32 @@ export default function Hero() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-(--color-border) bg-(--color-background)">
-            <div className="px-2 pt-2 pb-3 space-y-1">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => scrollToSection(e, link.href)}
-                  className="block px-3 py-2 rounded-md text-(--color-foreground) hover:bg-(--color-muted) hover:text-(--color-accent) transition-colors duration-200 font-medium cursor-pointer"
-                >
-                  {link.name}
-                </a>
-              ))}
+          <div className="md:hidden border-t border-white/20 bg-white/95 backdrop-blur-xl">
+            <div className="px-4 py-3 space-y-1">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.id
+                return (
+                  <a
+                    key={link.name}
+                    href={`#${link.id}`}
+                    onClick={(e) => scrollToSection(e, link.id)}
+                    className={`block px-3 py-2.5 text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                      isActive
+                        ? 'text-(--color-accent) bg-(--color-accent)/5'
+                        : 'text-(--color-secondary) hover:text-(--color-foreground) hover:bg-black/5'
+                    }`}
+                  >
+                    {link.name}
+                  </a>
+                )
+              })}
             </div>
           </div>
         )}
       </nav>
 
       {/* Hero Content */}
-      <div className="min-h-screen pt-16 bg-(--color-background) overflow-hidden relative">
+      <div className="min-h-screen pt-20 bg-(--color-background) overflow-hidden relative">
         {/* Abstract Decorative Shapes with Parallax */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-15">
           {/* Large Circle - Top Right— slow */}
